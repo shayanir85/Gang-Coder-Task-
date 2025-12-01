@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('User',function(Blueprint $table){
+        Schema::create('user',function(Blueprint $table){
             $table->id();
             $table->string('user_name',50);
             $table->string('email',100);
@@ -19,6 +19,7 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('email');
+            $table->unique('email');
         });
     }
 
@@ -27,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('user');
     }
 };

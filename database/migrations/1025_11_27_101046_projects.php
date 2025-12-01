@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('ProjectsContributes',function(Blueprint $table){
+        Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('project_id')->constrained('projects')->onDelete('cascade');
-            $table->foreignId('user_id')->constrained('user')->onDelete('cascade');
-            $table->date('Joined_At');
+            $table->string('title', 50);
+            $table->text('description');
+            $table->timestamps();
 
-            $table->unique(['user_id','project_id']);
+            $table->index('title');
         });
     }
 
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('projects');
     }
 };
